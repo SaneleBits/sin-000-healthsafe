@@ -51,5 +51,18 @@ public class WardCsvCleaner {
         String value = raw.trim().replaceAll("\\s+", " ");
         return PLACEHOLDER_VALUES.contains(value.toUpperCase(Locale.ROOT)) ? null : value;
     }
+    static String titleCase(String value) {
+        if (value == null) {
+            return null;
+        }
+        StringBuilder result = new StringBuilder();
+        for (String word : value.toLowerCase(Locale.ROOT).split(" ")) {
+            if (!result.isEmpty()) {
+                result.append(' ');
+            }
+            result.append(Character.toUpperCase(word.charAt(0))).append(word.substring(1));
+        }
+        return result.toString();
+    }
 }
 

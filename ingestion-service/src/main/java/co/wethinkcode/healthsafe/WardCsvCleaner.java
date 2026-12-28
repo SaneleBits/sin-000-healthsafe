@@ -64,5 +64,13 @@ public class WardCsvCleaner {
         }
         return result.toString();
     }
+
+    static String department(String raw) {
+        String value = text(raw);
+        if (value == null) {
+            return null;
+        }
+        return DEPARTMENT_ALIASES.getOrDefault(value.toUpperCase(Locale.ROOT), titleCase(value));
+    }
 }
 

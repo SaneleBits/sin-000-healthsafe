@@ -43,5 +43,13 @@ public class WardCsvCleaner {
             Map.entry("MATERNITY", "Maternity"),
             Map.entry("ICU", "ICU")
     );
+
+    static String text(String raw) {
+        if (raw == null) {
+            return null;
+        }
+        String value = raw.trim().replaceAll("\\s+", " ");
+        return PLACEHOLDER_VALUES.contains(value.toUpperCase(Locale.ROOT)) ? null : value;
+    }
 }
 

@@ -72,5 +72,22 @@ public class WardCsvCleaner {
         }
         return DEPARTMENT_ALIASES.getOrDefault(value.toUpperCase(Locale.ROOT), titleCase(value));
     }
+    static Integer beds(String raw, List<String> notes) {
+        String value = text(raw);
+        if (value == null) {
+            notes.add("bedsAvailable missing");
+            return null;
+        }
+        try {
+            int count = Integer.parseInt(value);
+            if (count >= 0 && count <= MAX_PLAUSIBLE_BEDS) {
+                return count;
+            }
+            notes.add("bedsAvailable out of range: " + value);
+        } catch (NumberFormatException e) {
+            notes.add("bedsAvailable not a number: " + value);
+        }
+        return null;
+    }
 }
 

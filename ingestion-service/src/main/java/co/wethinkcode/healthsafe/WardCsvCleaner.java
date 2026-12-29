@@ -89,5 +89,30 @@ public class WardCsvCleaner {
         }
         return null;
     }
+
+    static WardRecord toRecord(String[] row) {
+        List<String> notes = new ArrayList<>();
+
+        String id = text(row[0]);
+        if (id != null) {
+            id = id.toUpperCase(Locale.ROOT);
+        } else {
+            notes.add("wardId missing");
+        }
+
+        String wing = titleCase(text(row[1]));
+        if (wing == null) {
+            notes.add("wing missing");
+        }
+
+        String department = department(row[2]);
+        if (department == null) {
+            notes.add("department missing");
+        }
+
+        Integer bedsAvailable = beds(row[3], notes);
+
+        return new WardRecord(id, wing, department, bedsAvailable, notes);
+    }
 }
 
